@@ -132,7 +132,7 @@
     const container = document.getElementById('scene');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 1000);
-    camera.position.set(0, 55, 125);
+    camera.position.set(0, 62, 145);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(innerWidth, innerHeight);
@@ -164,7 +164,7 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.minDistance = 12;
-    controls.maxDistance = 280;
+    controls.maxDistance = 320;
     controls.target.set(0, 0, 0);
 
     scene.add(new THREE.AmbientLight(0x8899bb, 0.16));
@@ -181,17 +181,17 @@
         facts: [['类型', '恒星'], ['主要成分', '氢、氦'], ['作用', '提供光和热'], ['模型说明', '中心天体']]
       },
       {
-        id: 'mercury', name: '水星', tag: '类地行星 · 离太阳最近', radius: 1.15, distance: 15, color: '#a8a39a',
+        id: 'mercury', name: '水星', tag: '类地行星 · 离太阳最近', radius: 1.15, distance: 14, color: '#a8a39a',
         rotation: 0.018, spinHours: 1407.6, orbit: 0.52, ecc: 0.24, peri: 77.46, node: 48.33, incl: 7.0, desc: '水星是距离太阳最近的行星，体积最小；表面温差大，布满陨石坑，几乎没有大气层。',
         facts: [['距日远近', '第一近'], ['行星类型', '类地行星'], ['公转特点', '周期较短'], ['真实偏心率', '0.2056']]
       },
       {
-        id: 'venus', name: '金星', tag: '类地行星 · 浓厚大气', radius: 1.55, distance: 21, color: '#e7c47e',
+        id: 'venus', name: '金星', tag: '类地行星 · 浓厚大气', radius: 1.55, distance: 20, color: '#e7c47e',
         rotation: 0.012, spinHours: -5832.5, orbit: 0.38, ecc: 0.05, peri: 131.53, node: 76.68, incl: 3.39, desc: '金星被浓厚大气包裹，温室效应强烈；表面温度很高，常被称为地球的“姊妹行星”。',
         facts: [['距日远近', '第二近'], ['大气特征', '浓厚 CO₂ 大气'], ['表面温度', '较高'], ['真实偏心率', '0.0068']]
       },
       {
-        id: 'earth', name: '地球', tag: '类地行星 · 已知生命家园', radius: 1.65, distance: 30, color: '#4da3ff',
+        id: 'earth', name: '地球', tag: '类地行星 · 已知生命家园', radius: 1.65, distance: 29, color: '#4da3ff',
         rotation: 0.02, spinHours: 23.93, orbit: 0.3, ecc: 0.16, peri: 102.94, node: 348.74, incl: 0.0, desc: '地球是目前已知存在生命的行星，表面有液态水、大气层和适宜温度，蓝绿色海洋与陆地构成其外观。',
         facts: [['距日远近', '第三近'], ['关键条件', '液态水与大气'], ['真实偏心率', '0.0167'], ['外观', '蓝色海洋 + 陆地']],
         axisTilt: 23.4,
@@ -202,7 +202,7 @@
         ]
       },
       {
-        id: 'mars', name: '火星', tag: '类地行星 · 红色星球', radius: 1.35, distance: 44, color: '#c96b4a',
+        id: 'mars', name: '火星', tag: '类地行星 · 红色星球', radius: 1.35, distance: 41, color: '#c96b4a',
         rotation: 0.019, spinHours: 24.62, orbit: 0.24, ecc: 0.14, peri: 336.04, node: 49.56, incl: 1.85, desc: '火星表面富含氧化铁而呈红色；有峡谷、火山和季节变化，是深空探测的重点目标。',
         facts: [['距日远近', '第四近'], ['表面颜色', '红橙色'], ['真实偏心率', '0.0934'], ['探测重点', '深空探测']],
         axisTilt: 25.2,
@@ -216,7 +216,7 @@
         ]
       },
       {
-        id: 'jupiter', name: '木星', tag: '气态巨行星 · 体积最大', radius: 3.6, distance: 57, color: '#d8a778',
+        id: 'jupiter', name: '木星', tag: '气态巨行星 · 体积最大', radius: 3.6, distance: 64, color: '#d8a778',
         rotation: 0.035, spinHours: 9.93, orbit: 0.13, ecc: 0.09, peri: 14.75, node: 100.46, incl: 1.3, desc: '木星是太阳系体积和质量最大的行星，属于气态巨行星；拥有明显条纹、风暴和多颗卫星。',
         facts: [['行星类型', '气态巨行星'], ['体积排名', '最大'], ['真实偏心率', '0.0489'], ['卫星', '数量较多']],
         axisTilt: 3.1,
@@ -236,7 +236,7 @@
         ]
       },
       {
-        id: 'saturn', name: '土星', tag: '气态巨行星 · 光环显著', radius: 3.05, distance: 70, color: '#e4cd8f',
+        id: 'saturn', name: '土星', tag: '气态巨行星 · 光环显著', radius: 3.05, distance: 81, color: '#e4cd8f',
         rotation: 0.032, spinHours: 10.66, orbit: 0.1, ecc: 0.1, peri: 92.43, node: 113.67, incl: 2.49, hasRing: true, desc: '土星以宽阔明亮的光环闻名；光环主要由冰粒、岩石碎片和尘埃组成，体积大但密度较低。',
         facts: [['行星类型', '气态巨行星'], ['标志性结构', '行星环'], ['真实偏心率', '0.0565'], ['密度特点', '相对较低']],
         axisTilt: 26.7,
@@ -250,7 +250,7 @@
         ]
       },
       {
-        id: 'uranus', name: '天王星', tag: '冰巨行星 · 侧向自转', radius: 2.2, distance: 83, color: '#82d6df',
+        id: 'uranus', name: '天王星', tag: '冰巨行星 · 侧向自转', radius: 2.2, distance: 99, color: '#82d6df',
         rotation: 0.024, spinHours: -17.24, orbit: 0.075, ecc: 0.07, peri: 170.96, node: 74.01, incl: 0.77, desc: '天王星属于冰巨行星，呈青蓝色；自转轴接近侧向，像“躺着”绕太阳公转。',
         facts: [['行星类型', '冰巨行星'], ['颜色', '青蓝色'], ['真实偏心率', '0.0472'], ['位置', '第七颗行星']],
         axisTilt: 97.8, hasRing: true,
@@ -264,7 +264,7 @@
         ]
       },
       {
-        id: 'neptune', name: '海王星', tag: '冰巨行星 · 最远行星', radius: 2.15, distance: 96, color: '#4f78ff',
+        id: 'neptune', name: '海王星', tag: '冰巨行星 · 最远行星', radius: 2.15, distance: 115, color: '#4f78ff',
         rotation: 0.023, spinHours: 16.11, orbit: 0.06, ecc: 0.05, peri: 44.97, node: 131.78, incl: 1.77, desc: '海王星是距离太阳最远的八大行星之一，呈深蓝色；大气中存在强烈风暴和高速风带。',
         facts: [['行星类型', '冰巨行星'], ['距日远近', '最远之一'], ['真实偏心率', '0.0086'], ['大气现象', '高速风暴']],
         axisTilt: 28.3,
@@ -840,6 +840,32 @@
     let sunRays = null;
     let sunCorona = null;
 
+    // 真实影像：优先自有仓库（jsDelivr 代理），失败回退社区镜像；全部失败则保留程序化贴图
+    const TEXTURE_SOURCES = [
+      'https://cdn.jsdelivr.net/gh/shitou-git/xingxing@main/assets/',
+      'https://cdn.jsdelivr.net/gh/oen1day/solar-system@main/assets/'
+    ];
+    const REAL_TEXTURES = {
+      mercury: 'mercury.jpg', venus: 'venus.jpg', earth: 'earth_atmos_2048.jpg',
+      mars: 'mars.jpg', jupiter: 'jupiter.jpg', saturn: 'saturn.jpg',
+      uranus: 'uranus.jpg', neptune: 'neptune.jpg', moon: 'moon.jpg',
+      earthLights: 'earth_lights_sparse.png'
+    };
+    const textureLoader = new THREE.TextureLoader();
+    function loadRealTexture(file, onLoaded) {
+      let idx = 0;
+      const attempt = () => {
+        if (idx >= TEXTURE_SOURCES.length) return;
+        textureLoader.load(TEXTURE_SOURCES[idx++] + file, tex => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+          tex.wrapS = THREE.RepeatWrapping;
+          onLoaded(tex);
+        }, undefined, attempt);
+      };
+      attempt();
+    }
+
     bodies.forEach(body => {
       const group = new THREE.Group();
       group.rotation.z = THREE.MathUtils.degToRad(body.axisTilt || 0);
@@ -859,6 +885,14 @@
             roughness: 0.78,
             metalness: 0.05
           });
+      if (body.id !== 'sun' && REAL_TEXTURES[body.id]) {
+        loadRealTexture(REAL_TEXTURES[body.id], tex => {
+          mat.map = tex;
+          mat.bumpMap = tex;
+          mat.bumpScale = body.id === 'mercury' || body.id === 'mars' ? 0.045 : 0.02;
+          mat.needsUpdate = true;
+        });
+      }
       if (body.id === 'sun') sunMaterial = mat;
       const mesh = new THREE.Mesh(geo, mat);
       mesh.userData.body = body;
@@ -913,7 +947,13 @@
         );
         group.add(clouds);
         body.clouds = clouds;
-        if (body.nightMap) group.add(nightShell(body.radius, body.nightMap));
+        if (body.nightMap) {
+          const shell = nightShell(body.radius, body.nightMap);
+          group.add(shell);
+          loadRealTexture(REAL_TEXTURES.earthLights, tex => {
+            shell.material.uniforms.uNight.value = tex;
+          });
+        }
       }
 
       if (body.hasRing) {
@@ -938,10 +978,15 @@
           moon.parentBody = body;
           const moonGroup = new THREE.Group();
           const moonMap = moonTexture(moon);
-          const moonMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(moon.radius, 24, 16),
-            new THREE.MeshStandardMaterial({ map: moonMap, bumpMap: moonMap, bumpScale: 0.02, roughness: 0.9, metalness: 0 })
-          );
+          const moonMat = new THREE.MeshStandardMaterial({ map: moonMap, bumpMap: moonMap, bumpScale: 0.02, roughness: 0.9, metalness: 0 });
+          const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(moon.radius, 24, 16), moonMat);
+          if (moon.id === 'moon') {
+            loadRealTexture(REAL_TEXTURES.moon, tex => {
+              moonMat.map = tex;
+              moonMat.bumpMap = tex;
+              moonMat.needsUpdate = true;
+            });
+          }
           moonMesh.position.set(moon.orbitRadius, 0, 0);
           moonMesh.userData.body = moon;
           moonGroup.add(moonMesh);
@@ -984,7 +1029,7 @@
     const beltCount = 600;
     const beltPos = new Float32Array(beltCount * 3);
     for (let i=0;i<beltCount;i++) {
-      const dist = 50.4 + Math.random()*1.3;
+      const dist = 49 + Math.random()*7;
       const angle = Math.random() * Math.PI * 2;
       beltPos[i*3] = Math.cos(angle) * dist;
       beltPos[i*3+1] = (Math.random()-.5)*1.2;
@@ -1002,7 +1047,7 @@
     const clock = new THREE.Clock();
 
     // 相机聚焦：以天体世界坐标为目标，平滑飞入并跟随公转
-    const HOME_CAM = new THREE.Vector3(0, 55, 125);
+    const HOME_CAM = new THREE.Vector3(0, 62, 145);
     const HOME_TARGET = new THREE.Vector3(0, 0, 0);
     const _worldPos = new THREE.Vector3();
     const selectedWorld = new THREE.Vector3();
@@ -1013,7 +1058,7 @@
     function adjustHomeCamera() {
       const aspect = innerWidth / innerHeight;
       const scale = aspect < 0.75 ? 1.55 : aspect < 1.1 ? 1.25 : 1;
-      HOME_CAM.set(0, 55 * scale, 125 * scale);
+      HOME_CAM.set(0, 62 * scale, 145 * scale);
       if (!selected && !camTween) camera.position.copy(HOME_CAM);
     }
 
