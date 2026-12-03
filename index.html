@@ -1004,7 +1004,11 @@
             new THREE.BufferGeometry().setFromPoints(pts),
             new THREE.LineBasicMaterial({ color: 0x9fb8d8, transparent: true, opacity: 0.18 })
           );
+          line.visible = false;
+          line.userData.parentId = body.id;
           moonGroup.add(line);
+          if (!body.moonOrbitLines) body.moonOrbitLines = [];
+          body.moonOrbitLines.push(line);
           orbitLines.push(line);
           group.add(moonGroup);
         });
@@ -1018,6 +1022,7 @@
         const line = new THREE.Line(lineGeo, lineMat);
         scene.add(line);
         orbitLines.push(line);
+        body.orbitLine = line;
         body.orbitGroup = group;
       }
       body.mesh = mesh;
@@ -1179,6 +1184,12 @@
             return new THREE.Vector3(d * 0.72, d * 0.42, d * 0.72);
           })();
       startCamTween(body, offset);
+      // 卫星轨道线只在聚焦其所属行星（或卫星本身）时显示，避免全景视图里相互干扰
+      const parentId = body.isMoon ? body.parentBody.id : body.id;
+      bodies.forEach(b => {
+        if (!b.moonOrbitLines) return;
+        b.moonOrbitLines.forEach(l => l.visible = (b.id === parentId && orbitLinesVisible));
+      });
       if (isMobileLayout()) {
         infoPanel.classList.add('open');
         controlPanel.classList.remove('open');
@@ -1205,11 +1216,19 @@
       speed = Number(e.target.value);
       document.getElementById('speedValue').textContent = speed.toFixed(1) + '×';
     };
+    let orbitLinesVisible = true;
     document.getElementById('orbitToggle').onclick = e => {
-      const visible = orbitLines[0].visible;
-      orbitLines.forEach(l => l.visible = !visible);
-      e.currentTarget.textContent = visible ? '显示轨道' : '隐藏轨道';
-      e.currentTarget.classList.toggle('active', !visible);
+      orbitLinesVisible = !orbitLinesVisible;
+      // 行星公转轨道统一切换；卫星轨道只在聚焦其行星时显示
+      bodies.forEach(b => {
+        if (b.orbitLine) b.orbitLine.visible = orbitLinesVisible;
+        if (b.moonOrbitLines) b.moonOrbitLines.forEach(l => {
+          const parentId = selected && (selected.isMoon ? selected.parentBody.id : selected.id);
+          l.visible = orbitLinesVisible && b.id === parentId;
+        });
+      });
+      e.currentTarget.textContent = orbitLinesVisible ? '隐藏轨道' : '显示轨道';
+      e.currentTarget.classList.toggle('active', orbitLinesVisible);
     };
     document.getElementById('qualityToggle').onclick = e => {
       highQuality = !highQuality;
@@ -1223,6 +1242,7 @@
       if (e.code === 'Escape') {
         selected = null;
         controls.minDistance = 12;
+        bodies.forEach(b => { if (b.moonOrbitLines) b.moonOrbitLines.forEach(l => l.visible = false); });
         [...planetBtns.values(), ...moonBtns].forEach(btn => btn.classList.remove('active'));
         showInfo(bodies[0]);
         startCamTween(null, HOME_CAM.clone().sub(HOME_TARGET));
