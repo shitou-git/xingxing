@@ -35,7 +35,7 @@
     input[type="range"] { width: 100%; accent-color: var(--accent); }
     .planet-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
     .planet-list button { text-align: left; padding: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .info-panel { right: 22px; top: 22px; width: min(360px, calc(100vw - 44px)); min-height: 260px; padding: 20px; }
+    .info-panel { right: 22px; top: 22px; width: min(380px, calc(100vw - 44px)); min-height: 260px; max-height: calc(100vh - 44px); overflow-y: auto; padding: 20px; }
     .info-panel h2 { margin: 0 0 6px; font-size: 21px; }
     .info-panel .sub { color: var(--accent); font-size: 13px; margin-bottom: 14px; }
     .info-panel p { color: #dbe8f7; line-height: 1.7; margin: 0 0 14px; font-size: 14px; }
@@ -44,9 +44,15 @@
     .fact .k { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
     .fact .v { font-size: 14px; color: #fff; }
     .hint { position: absolute; right: 22px; bottom: 22px; z-index: 5; color: var(--muted); font-size: 12px; line-height: 1.7; background: rgba(3,4,10,.35); padding: 12px 14px; border-radius: 14px; }
+    .intro-block { margin: 0 0 14px; padding: 12px 14px; border-left: 2px solid var(--accent); background: rgba(126,200,255,.06); border-radius: 0 12px 12px 0; }
+    .intro-block .label { color: var(--accent); margin-bottom: 6px; }
+    .intro-block p { margin: 0; font-size: 13px; line-height: 1.75; color: #cfe0f2; }
     .moon-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 14px; }
-    .moon-list .label { grid-column: 1 / -1; }
-    .moon-list button { padding: 7px 9px; font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .moon-list .label { grid-column: 1 / -1; margin-top: 4px; }
+    .moon-card { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 9px 11px; border-radius: 12px; white-space: normal; }
+    .moon-card .moon-name { font-size: 13px; color: #eaf7ff; font-weight: 600; }
+    .moon-card .moon-desc { font-size: 11px; line-height: 1.55; color: var(--muted); }
+    .moon-card:hover .moon-desc { color: #c7d9ec; }
     .badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; color: var(--muted); font-size: 12px; }
     .loader { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 20; color: var(--muted); }
     .mobile-toggle { display: none; position: absolute; z-index: 9; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12,18,32,.85); color: var(--text); font-size: 13px; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
@@ -62,7 +68,7 @@
         overflow-y: auto; padding: 16px; -webkit-overflow-scrolling: touch;
       }
       .control-panel { max-height: 56vh; display: none; }
-      .info-panel { max-height: 46vh; display: none; }
+      .info-panel { max-height: 62vh; display: none; }
       .control-panel.open, .info-panel.open { display: block; }
       .info-panel h2 { font-size: 19px; padding-right: 44px; }
       .facts, .moon-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -83,6 +89,10 @@
     <h2 id="planetName">太阳</h2>
     <div class="sub" id="planetTag">恒星 · Solar System</div>
     <p id="planetDesc">太阳系的中心天体，为行星提供光和热。点击任意天体或左侧按钮可聚焦查看。</p>
+    <div class="intro-block" id="introBlock">
+      <div class="label">特征详解</div>
+      <p id="planetIntro"></p>
+    </div>
     <div class="facts" id="facts"></div>
     <div class="moon-list" id="moonList"></div>
   </aside>
@@ -178,99 +188,120 @@
       {
         id: 'sun', name: '太阳', tag: '恒星 · 太阳系中心', radius: 7, distance: 0, color: '#ffb347',
         rotation: 0.03, spinHours: 609.1, orbit: 0, desc: '太阳是太阳系的中心恒星，占太阳系总质量的绝大部分；行星围绕太阳公转，太阳光和热支撑地球生命。',
+        intro: '太阳是一颗G型主序星，直径约139万公里，是地球的109倍；质量占整个太阳系的99.86%。核心温度高达约1500万摄氏度，氢核聚变成氦释放出巨大能量，表面温度约5500摄氏度。主要由氢（约73%）和氦（约25%）组成，已稳定燃烧约46亿年。',
         facts: [['类型', '恒星'], ['主要成分', '氢、氦'], ['作用', '提供光和热'], ['模型说明', '中心天体']]
       },
       {
         id: 'mercury', name: '水星', tag: '类地行星 · 离太阳最近', radius: 1.15, distance: 14, color: '#a8a39a',
         rotation: 0.018, spinHours: 1407.6, orbit: 0.52, ecc: 0.24, peri: 77.46, node: 48.33, incl: 7.0, desc: '水星是距离太阳最近的行星，体积最小；表面温差大，布满陨石坑，几乎没有大气层。',
+        intro: '水星直径约4879公里，是八大行星中最小的一颗；公转一圈只需88天，是跑得最快的行星。它几乎没有大气层保温，向阳面可达430摄氏度、背阳面低至-180摄氏度，昼夜温差超过600摄氏度。表面布满陨石坑，轨道偏心率在八大行星中最大。',
         facts: [['距日远近', '第一近'], ['行星类型', '类地行星'], ['公转特点', '周期较短'], ['真实偏心率', '0.2056']]
       },
       {
         id: 'venus', name: '金星', tag: '类地行星 · 浓厚大气', radius: 1.55, distance: 20, color: '#e7c47e',
         rotation: 0.012, spinHours: -5832.5, orbit: 0.38, ecc: 0.05, peri: 131.53, node: 76.68, incl: 3.39, desc: '金星被浓厚大气包裹，温室效应强烈；表面温度很高，常被称为地球的“姊妹行星”。',
+        intro: '金星直径约1.2万公里，与地球十分接近，被称为地球的"姊妹星"。但它的大气96%以上是二氧化碳，强烈的温室效应使表面温度高达约465摄氏度，是太阳系最热的行星。自转方向与大多数行星相反，自转一圈需243天，比公转一圈的225天还要慢。',
         facts: [['距日远近', '第二近'], ['大气特征', '浓厚 CO₂ 大气'], ['表面温度', '较高'], ['真实偏心率', '0.0068']]
       },
       {
         id: 'earth', name: '地球', tag: '类地行星 · 已知生命家园', radius: 1.65, distance: 29, color: '#4da3ff',
         rotation: 0.02, spinHours: 23.93, orbit: 0.3, ecc: 0.16, peri: 102.94, node: 348.74, incl: 0.0, desc: '地球是目前已知存在生命的行星，表面有液态水、大气层和适宜温度，蓝绿色海洋与陆地构成其外观。',
+        intro: '地球直径约12742公里，表面71%被液态水覆盖，是目前已知唯一孕育生命的行星。大气以氮（78%）和氧（21%）为主，臭氧层阻挡了大部分紫外线；全球磁场和板块运动共同维持着适宜的环境。公转周期365.25天，自转周期约23.93小时，拥有月球这颗天然卫星。',
         facts: [['距日远近', '第三近'], ['关键条件', '液态水与大气'], ['真实偏心率', '0.0167'], ['外观', '蓝色海洋 + 陆地']],
         axisTilt: 23.4,
         moons: [
           { id:'moon', name:'月球', en:'Moon', radius:0.45, orbitRadius:3.3, orbitSpeed:0.9, rotation:0.01, color:'#b9b9b2',
             desc:'地球唯一的天然卫星，也是夜空中最亮的天体；表面布满陨石坑，潮汐作用深刻影响地球。',
+            short:'直径约3474公里，地球唯一的天然卫星，永远以同一面朝向地球。',
             facts:[['所属行星','地球'],['类型','天然卫星'],['表面特征','陨石坑与月海'],['影响','地球潮汐']] }
         ]
       },
       {
         id: 'mars', name: '火星', tag: '类地行星 · 红色星球', radius: 1.35, distance: 41, color: '#c96b4a',
         rotation: 0.019, spinHours: 24.62, orbit: 0.24, ecc: 0.14, peri: 336.04, node: 49.56, incl: 1.85, desc: '火星表面富含氧化铁而呈红色；有峡谷、火山和季节变化，是深空探测的重点目标。',
+        intro: '火星直径约6779公里，不到地球的一半；表面富含氧化铁而呈现红色。它有太阳系最高的火山奥林帕斯山（约22公里）和最大的峡谷水手号峡谷，说明曾有剧烈的地质活动。大气稀薄，95%为二氧化碳；拥有两颗小卫星火卫一和火卫二，公转周期约687天。',
         facts: [['距日远近', '第四近'], ['表面颜色', '红橙色'], ['真实偏心率', '0.0934'], ['探测重点', '深空探测']],
         axisTilt: 25.2,
         moons: [
           { id:'phobos', name:'火卫一', en:'Phobos', radius:0.18, orbitRadius:2.2, orbitSpeed:1.9, rotation:0.02, color:'#8d7f70',
             desc:'火星较大的天然卫星，形状不规则，轨道非常靠近火星，正缓慢向火星坠落。',
+            short:'直径约22公里，形状不规则，正缓慢靠近火星，未来可能碎裂成环。',
             facts:[['所属行星','火星'],['类型','不规则卫星'],['轨道','极近火星'],['趋势','逐渐坠向火星']] },
           { id:'deimos', name:'火卫二', en:'Deimos', radius:0.13, orbitRadius:2.9, orbitSpeed:1.2, rotation:0.01, color:'#9a8c7d',
             desc:'火星较小且较远的外侧卫星，表面覆盖厚厚的尘埃层，看起来颇为暗淡。',
+            short:'直径约12公里，离火星较远，表面覆盖着厚厚的尘埃，公转约30小时。',
             facts:[['所属行星','火星'],['类型','不规则卫星'],['位置','外侧轨道'],['表面','尘埃覆盖']] }
         ]
       },
       {
         id: 'jupiter', name: '木星', tag: '气态巨行星 · 体积最大', radius: 3.6, distance: 64, color: '#d8a778',
         rotation: 0.035, spinHours: 9.93, orbit: 0.13, ecc: 0.09, peri: 14.75, node: 100.46, incl: 1.3, desc: '木星是太阳系体积和质量最大的行星，属于气态巨行星；拥有明显条纹、风暴和多颗卫星。',
+        intro: '木星直径约14万公里，是地球的11倍；质量是其余七大行星总和的2.5倍。它没有固体表面，主要由氢和氦构成。著名的大红斑是一场持续了数百年的巨型风暴，宽度可容纳整个地球。木星自转极快，一天不到10小时，拥有强磁场和95颗已确认的卫星。',
         facts: [['行星类型', '气态巨行星'], ['体积排名', '最大'], ['真实偏心率', '0.0489'], ['卫星', '数量较多']],
         axisTilt: 3.1,
         moons: [
           { id:'io', name:'木卫一', en:'Io', radius:0.42, orbitRadius:5.2, orbitSpeed:2.0, rotation:0.01, color:'#e4cf6a',
             desc:'太阳系火山活动最剧烈的天体之一，表面覆盖硫磺与熔岩流，颜色明亮。',
+            short:'直径约3643公里，太阳系火山活动最活跃的卫星，表面覆盖硫磺与熔岩。',
             facts:[['所属行星','木星'],['类型','伽利略卫星'],['显著特征','活火山'],['颜色','硫磺黄']] },
           { id:'europa', name:'木卫二', en:'Europa', radius:0.36, orbitRadius:6.4, orbitSpeed:1.55, rotation:0.01, color:'#d9cdb3',
             desc:'冰壳之下可能拥有全球性液态海洋，表面布满纵横交错的冰裂纹。',
+            short:'直径约3122公里，冰壳之下可能存在全球液态海洋，是寻找生命的重点。',
             facts:[['所属行星','木星'],['类型','伽利略卫星'],['表面','冰壳与裂纹'],['推测','地下海洋']] },
           { id:'ganymede', name:'木卫三', en:'Ganymede', radius:0.55, orbitRadius:7.8, orbitSpeed:1.15, rotation:0.01, color:'#a89b8a',
             desc:'太阳系最大的天然卫星，甚至大于水星；拥有自身的磁场。',
+            short:'直径约5268公里，太阳系最大的卫星，甚至比水星还大，并拥有自身磁场。',
             facts:[['所属行星','木星'],['类型','伽利略卫星'],['体积','太阳系最大卫星'],['特征','有磁场']] },
           { id:'callisto', name:'木卫四', en:'Callisto', radius:0.52, orbitRadius:9.2, orbitSpeed:0.85, rotation:0.01, color:'#7d7269',
             desc:'表面古老而密布陨石坑，是太阳系中最古老的地质表面之一。',
+            short:'直径约4821公里，表面密布陨石坑，是太阳系最古老的地质表面之一。',
             facts:[['所属行星','木星'],['类型','伽利略卫星'],['表面','密布陨石坑'],['地质','非常古老']] }
         ]
       },
       {
         id: 'saturn', name: '土星', tag: '气态巨行星 · 光环显著', radius: 3.05, distance: 81, color: '#e4cd8f',
         rotation: 0.032, spinHours: 10.66, orbit: 0.1, ecc: 0.1, peri: 92.43, node: 113.67, incl: 2.49, hasRing: true, desc: '土星以宽阔明亮的光环闻名；光环主要由冰粒、岩石碎片和尘埃组成，体积大但密度较低。',
+        intro: '土星直径约11.6万公里，以壮观的行星环闻名。环主要由冰粒和岩石碎块组成，横向延伸数十万公里，厚度却只有几十米。土星平均密度小于水，是太阳系中唯一能"浮"在水面的行星。它已确认卫星达146颗，其中土卫六拥有浓密大气和液态甲烷湖泊。',
         facts: [['行星类型', '气态巨行星'], ['标志性结构', '行星环'], ['真实偏心率', '0.0565'], ['密度特点', '相对较低']],
         axisTilt: 26.7,
         moons: [
           { id:'enceladus', name:'土卫二', en:'Enceladus', radius:0.22, orbitRadius:7.5, orbitSpeed:1.7, rotation:0.01, color:'#e8f1f2',
             desc:'冰质卫星，南极持续喷出水汽羽流，地下可能存在全球性海洋。',
+            short:'直径约504公里，南极持续喷出水汽羽流，证明地下存在全球海洋。',
             facts:[['所属行星','土星'],['类型','冰卫星'],['现象','水汽羽流'],['推测','地下海洋']] },
           { id:'titan', name:'土卫六', en:'Titan', radius:0.5, orbitRadius:10.5, orbitSpeed:1.0, rotation:0.01, color:'#d6a55c',
             desc:'土星最大的卫星，拥有浓厚大气与液态甲烷湖泊，是太阳系中最像早期地球的天体之一。',
+            short:'直径约5150公里，太阳系第二大卫星，有浓密氮气大气和液态甲烷湖泊。',
             facts:[['所属行星','土星'],['类型','厚大气卫星'],['大气','氮气为主'],['表面','甲烷湖泊']] }
         ]
       },
       {
         id: 'uranus', name: '天王星', tag: '冰巨行星 · 侧向自转', radius: 2.2, distance: 99, color: '#82d6df',
         rotation: 0.024, spinHours: -17.24, orbit: 0.075, ecc: 0.07, peri: 170.96, node: 74.01, incl: 0.77, desc: '天王星属于冰巨行星，呈青蓝色；自转轴接近侧向，像“躺着”绕太阳公转。',
+        intro: '天王星直径约5万公里，属于冰巨行星。它的自转轴倾斜约98度，几乎"躺着"绕太阳公转，因此两极会经历长达42年的极昼或极夜。大气中的甲烷吸收红光，使它呈现青蓝色。它是太阳系最冷的行星，最低温约-224摄氏度，拥有13道细环和27颗卫星。',
         facts: [['行星类型', '冰巨行星'], ['颜色', '青蓝色'], ['真实偏心率', '0.0472'], ['位置', '第七颗行星']],
         axisTilt: 97.8, hasRing: true,
         moons: [
           { id:'titania', name:'天卫三', en:'Titania', radius:0.34, orbitRadius:5.4, orbitSpeed:1.3, rotation:0.01, color:'#a9b7bb',
             desc:'天王星最大的卫星，表面有巨大的峡谷与断崖，可能由水冰与岩石混合构成。',
+            short:'直径约1578公里，天王星最大的卫星，表面有巨大的峡谷与断崖。',
             facts:[['所属行星','天王星'],['类型','冰卫星'],['排名','天王星最大卫星'],['地形','峡谷与断崖']] },
           { id:'oberon', name:'天卫四', en:'Oberon', radius:0.32, orbitRadius:6.8, orbitSpeed:0.95, rotation:0.01, color:'#8d999e',
             desc:'天王星外侧的大卫星，表面暗淡且陨石坑密集。',
+            short:'直径约1523公里，天王星外侧的大卫星，表面暗淡且陨石坑密集。',
             facts:[['所属行星','天王星'],['类型','冰卫星'],['位置','外侧轨道'],['表面','陨石坑密集']] }
         ]
       },
       {
         id: 'neptune', name: '海王星', tag: '冰巨行星 · 最远行星', radius: 2.15, distance: 115, color: '#4f78ff',
         rotation: 0.023, spinHours: 16.11, orbit: 0.06, ecc: 0.05, peri: 44.97, node: 131.78, incl: 1.77, desc: '海王星是距离太阳最远的八大行星之一，呈深蓝色；大气中存在强烈风暴和高速风带。',
+        intro: '海王星直径约4.9万公里，距太阳约30个天文单位，是太阳系最远的行星。它是唯一先由数学计算预测、再被望远镜观测证实的行星。这里风速可达每小时2100公里，是太阳系风暴最强的区域，大气为甲烷渲染出深蓝色。已确认14颗卫星，其中海卫一逆行公转。',
         facts: [['行星类型', '冰巨行星'], ['距日远近', '最远之一'], ['真实偏心率', '0.0086'], ['大气现象', '高速风暴']],
         axisTilt: 28.3,
         moons: [
           { id:'triton', name:'海卫一', en:'Triton', radius:0.38, orbitRadius:5.0, orbitSpeed:1.4, rotation:0.01, color:'#c6cdd6',
             desc:'海王星最大的卫星，沿逆行轨道运行，表面有氮冰与疑似冰火山活动。',
+            short:'直径约2706公里，海王星最大的卫星，逆行公转且有冰火山活动。',
             facts:[['所属行星','海王星'],['类型','逆行卫星'],['表面','氮冰'],['现象','冰火山']] }
         ]
       }
@@ -1111,6 +1142,7 @@
     const planetName = document.getElementById('planetName');
     const planetTag = document.getElementById('planetTag');
     const planetDesc = document.getElementById('planetDesc');
+    const planetIntro = document.getElementById('planetIntro');
     const facts = document.getElementById('facts');
     const moonList = document.getElementById('moonList');
     let moonBtns = [];
@@ -1137,6 +1169,7 @@
       planetName.textContent = body.name;
       planetTag.textContent = body.isMoon ? `${body.en} · ${body.parentBody.name}的卫星` : body.tag;
       planetDesc.textContent = body.desc;
+      planetIntro.textContent = body.intro || body.short || body.desc;
       const shownFacts = [...body.facts];
       if (body.spinHours) shownFacts.push(['自转周期', formatSpin(body.spinHours)]);
       if (body.isMoon) shownFacts.push(['自转状态', '潮汐锁定 · 同步自转']);
@@ -1149,13 +1182,19 @@
         label.textContent = `主要卫星 · ${body.moons.length} 颗`;
         moonList.appendChild(label);
         body.moons.forEach(m => {
-          const btn = document.createElement('button');
-          btn.textContent = m.name;
-          btn.title = m.en;
-          btn.dataset.bodyId = m.id;
-          btn.onclick = () => focusOn(m);
-          moonList.appendChild(btn);
-          moonBtns.push(btn);
+          const card = document.createElement('button');
+          card.className = 'moon-card';
+          card.dataset.bodyId = m.id;
+          const name = document.createElement('span');
+          name.className = 'moon-name';
+          name.textContent = `${m.name} · ${m.en}`;
+          const desc = document.createElement('span');
+          desc.className = 'moon-desc';
+          desc.textContent = m.short || m.desc;
+          card.append(name, desc);
+          card.onclick = () => focusOn(m);
+          moonList.appendChild(card);
+          moonBtns.push(card);
         });
       } else if (body.isMoon && body.parentBody) {
         const btn = document.createElement('button');
