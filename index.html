@@ -106,7 +106,7 @@
       </div>
       <div>
         <div class="row" style="margin-bottom:8px;"><span class="label">公转速度</span><span id="speedValue">1.0×</span></div>
-        <input id="speedRange" type="range" min="0" max="3" step="0.1" value="1" />
+        <input id="speedRange" type="range" min="0.1" max="3" step="0.1" value="1" />
       </div>
       <div>
         <div class="row" style="margin-bottom:8px;"><span class="label">轨道显示</span><button id="orbitToggle" class="active">隐藏轨道</button></div>
@@ -138,6 +138,7 @@
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { createSimulationClock } from './clock.js';
 
     const container = document.getElementById('scene');
     const scene = new THREE.Scene();
@@ -1080,7 +1081,8 @@
     let paused = false;
     let speed = 1;
     let selected = null;
-    const clock = new THREE.Clock();
+    const clock = new THREE.Clock(); // 真实时间：仅供相机 tween 与帧间隔
+    const simClock = createSimulationClock(); // 仿真时间：所有天体动画的唯一时间源
 
     // 相机聚焦：以天体世界坐标为目标，平滑飞入并跟随公转
     const HOME_CAM = new THREE.Vector3(0, 62, 145);
@@ -1299,32 +1301,35 @@
     function animate() {
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
-      if (!paused) {
-        bodies.forEach(body => {
-          const spin = (body.spinRate || 0) * dt * speed;
-          body.mesh.rotation.y += spin;
-          if (body.clouds) body.clouds.rotation.y += spin * 0.6;
-          if (body.orbitGroup) {
-            const meanAnomaly = clock.elapsedTime * body.orbit * speed;
-            body.orbitGroup.position.copy(orbitPosition(body, meanAnomaly));
-          }
-          if (body.moons) body.moons.forEach(moon => {
-            // 潮汐锁定：卫星不自转，随轨道组公转时始终以同一面朝向所绕行星
-            if (moon.orbitGroup) moon.orbitGroup.rotation.y = clock.elapsedTime * moon.orbitSpeed * speed;
-          });
+      simClock.step(dt, speed, paused); // 唯一推进入口；暂停时不推进
+      const t = simClock.time; // 所有天体动画的唯一相位来源
+
+      bodies.forEach(body => {
+        const spin = (body.spinRate || 0) * t;
+        body.mesh.rotation.y = spin;
+        if (body.clouds) body.clouds.rotation.y = spin * 0.6;
+        if (body.orbitGroup) {
+          const meanAnomaly = t * body.orbit;
+          body.orbitGroup.position.copy(orbitPosition(body, meanAnomaly));
+        }
+        if (body.moons) body.moons.forEach(moon => {
+          // 潮汐锁定：卫星不自转，随轨道组公转时始终以同一面朝向所绕行星
+          if (moon.orbitGroup) moon.orbitGroup.rotation.y = t * moon.orbitSpeed;
         });
-        belt.rotation.y += dt * 0.03 * speed;
-      }
-      if (sunMaterial) sunMaterial.uniforms.uTime.value = clock.elapsedTime;
+      });
+      belt.rotation.y = t * 0.03;
+
+      if (sunMaterial) sunMaterial.uniforms.uTime.value = t;
       if (sunCorona) {
-        sunCorona.material.uniforms.uTime.value = clock.elapsedTime;
-        sunCorona.rotation.y = clock.elapsedTime * 0.015;
+        sunCorona.material.uniforms.uTime.value = t;
+        sunCorona.rotation.y = t * 0.015;
       }
       if (sunRays) {
-        sunRays.material.opacity = 0.12 + Math.sin(clock.elapsedTime * 0.8) * 0.02;
-        sunRays.material.rotation = clock.elapsedTime * 0.01;
+        sunRays.material.opacity = 0.12 + Math.sin(t * 0.8) * 0.02;
+        sunRays.material.rotation = t * 0.01;
       }
-      updateCamera(dt);
+
+      updateCamera(dt); // 相机走真实时间：暂停时仍可飞行与拖拽
       controls.update();
       composer.render();
     }
